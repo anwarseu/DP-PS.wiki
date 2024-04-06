@@ -10,6 +10,9 @@
 <img width="1253" alt="6" src="https://github.com/anwarseu/DP-PS/assets/16984558/d94c89dc-b662-4c63-aeac-0f2690037579">
 
 ```kotlin
+/**
+ * 169. Majority Element
+ */
 fun maxUncrossedLines(nums1: IntArray, nums2: IntArray): Int {
     val m = nums1.size
     val n = nums2.size
