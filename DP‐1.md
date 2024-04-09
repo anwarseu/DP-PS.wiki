@@ -63,6 +63,7 @@
 <img width="1245" alt="55" src="https://github.com/anwarseu/ProblemSolving/assets/16984558/d95d6b4c-fdc2-4593-8eed-26863bef43dc">
 
 **dp[i-1][j] -> এর মানে হচ্ছে বর্তমান Item টা যুক্ত না করে আগের আইটেম টা নেওয়া। **
+
 **dp[i-1][j-A[i-1]]-> এর মানে হচ্ছে বর্তমান ব্যাগ এর সাইজ থেকে বর্তমান Item টা বাদ দেওয়ার পর ব্যাগ এর সাইজ যা থাকে সেই ঘরের Result টা নেওয়া। **
 
 <img width="1010" alt="56" src="https://github.com/anwarseu/ProblemSolving/assets/16984558/96cdcc74-5cfa-435b-8506-bccf8af7a051">
