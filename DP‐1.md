@@ -66,5 +66,11 @@
 
 **dp[i-1][j-A[i-1]]-> এর মানে হচ্ছে বর্তমান ব্যাগ এর সাইজ থেকে বর্তমান Item টা বাদ দেওয়ার পর ব্যাগ এর সাইজ যা থাকে সেই ঘরের Result টা নেওয়া।**
 
+```kotlin
+if(A[i - 1][j])
+    exclude
+else exclude + include
+```
+
 <img width="1010" alt="56" src="https://github.com/anwarseu/ProblemSolving/assets/16984558/96cdcc74-5cfa-435b-8506-bccf8af7a051">
 
