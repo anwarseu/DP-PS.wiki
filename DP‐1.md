@@ -61,5 +61,9 @@
 <img width="1212" alt="53" src="https://github.com/anwarseu/ProblemSolving/assets/16984558/c0e210e1-5a5e-4d1c-bfdc-c572ce80c65c">
 <img width="1216" alt="54" src="https://github.com/anwarseu/ProblemSolving/assets/16984558/bae8c0b4-e04e-4146-b3b0-09d00b0ec353">
 <img width="1245" alt="55" src="https://github.com/anwarseu/ProblemSolving/assets/16984558/d95d6b4c-fdc2-4593-8eed-26863bef43dc">
+
+**dp[i-1][j] -> এর মানে হচ্ছে বর্তমান Item টা যুক্ত না করে আগের আইটেম টা নেওয়া। **
+**dp[i-1][j-A[i-1]]-> এর মানে হচ্ছে বর্তমান ব্যাগ এর সাইজ থেকে বর্তমান Item টা বাদ দেওয়ার পর ব্যাগ এর সাইজ যা থাকে সেই ঘরের Result টা নেওয়া। **
+
 <img width="1010" alt="56" src="https://github.com/anwarseu/ProblemSolving/assets/16984558/96cdcc74-5cfa-435b-8506-bccf8af7a051">
 
