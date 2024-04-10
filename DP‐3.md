@@ -14,30 +14,37 @@
  * 322. Coin Change | Dynamic Problem
  */
 fun coinChange(coins: IntArray, amount: Int): Int {
+    // Create a 2D array to store the minimum number of coins needed for each amount using each coin denomination
     val dp = Array(coins.size + 1) { IntArray(amount + 1) }
 
-    // Base case initialization
+    // Base case: 0 coins needed to make up amount 0
     for (i in 0..coins.size) {
-        dp[i][0] = 1
+        dp[i][0] = 0
     }
 
-    // Fill the dp table
+    // Initialize the first row to infinity (except for dp[0][0])
+    for (j in 1..amount) {
+        dp[0][j] = Int.MAX_VALUE
+    }
+
+    // Populate the DP table
     for (i in 1..coins.size) {
         for (j in 1..amount) {
-            dp[i][j] = dp[i - 1][j]
+            dp[i][j] = dp[i - 1][j] // Start with the value from the row above
+
             if (coins[i - 1] <= j) {
-                dp[i][j] += dp[i][j - coins[i - 1]]
+                // If using the current coin reduces the number of coins needed for the current amount, update dp[i][j]
+                dp[i][j] = minOf(dp[i][j], dp[i][j - coins[i - 1]] + 1)
             }
         }
     }
 
-    return dp[coins.size][amount]
+    return if (dp[coins.size][amount] == Int.MAX_VALUE) -1 else dp[coins.size][amount]
 }
 
 fun main() {
     val coins = intArrayOf(1, 2, 5)
-    val amount = 5
-    println("Number of combinations: ${coinChange(coins, amount)}")
+    val amount = 11
+    println("Minimum number of coins needed: ${coinChange(coins, amount)}") // Output: 3 (11 = 5 + 5 + 1)
 }
-
 ```
