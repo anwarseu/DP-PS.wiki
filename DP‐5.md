@@ -25,7 +25,7 @@ class Solution {
         val leftOps = minOpsToReduce(nums, target - nums[left], left + 1, right, memo)
         val rightOps = minOpsToReduce(nums, target - nums[right], left, right - 1, memo)
 
-        val minOps = 1 + min(leftOps, rightOps)
+        val minOps = 1 + minOf(leftOps, rightOps)
         memo[key] = minOps
         return minOps
     }
