@@ -1,6 +1,6 @@
-# 169. Majority Element
+# 1035. Uncrossed Lines
 
-[169. Majority Element](https://leetcode.com/problems/majority-element/)
+[1035. Uncrossed Lines](https://leetcode.com/problems/uncrossed-lines/)
 
 <img width="1104" alt="1" src="https://github.com/anwarseu/DP-PS/assets/16984558/b6478b56-649b-4e1a-a554-b432da5c5be3">
 <img width="1235" alt="2" src="https://github.com/anwarseu/DP-PS/assets/16984558/0c9b7f52-d0b2-4123-bf4c-e98b990ed5d1">
