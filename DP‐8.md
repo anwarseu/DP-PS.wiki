@@ -13,71 +13,76 @@
  * 1092. Shortest Common Supersequence 
  */
 fun shortestCommonSupersequence(str1: String, str2: String): String {
-        val lcs = longestCommonSubsequence(str1, str2)
-        var i = 0
-        var j = 0
-        var result = ""
-        for (c in lcs) {
-            while (str1[i] != c) {
-                result += str1[i++]
+    // Lengths of the input strings
+    val m = str1.length
+    val n = str2.length
+
+    // Initialize a 2D array to store the lengths of the common supersequences
+    val dp = Array(m + 1) { IntArray(n + 1) }
+
+    // Fill the dp array using bottom-up dynamic programming approach
+    for (i in 0..m) {
+        for (j in 0..n) {
+            // If one of the strings is empty, the length of common supersequence
+            // is the length of the other string
+            if (i == 0) {
+                dp[i][j] = j
+            } else if (j == 0) {
+                dp[i][j] = i
             }
-            while (str2[j] != c) {
-                result += str2[j++]
+            // If the characters at current positions match,
+            // take one character from both strings and add 1 to the length of common supersequence
+            else if (str1[i - 1] == str2[j - 1]) {
+                dp[i][j] = 1 + dp[i - 1][j - 1]
             }
-            result += c
-            i++
-            j++
+            // If the characters don't match, take the minimum of
+            // (length of supersequence by excluding current character of str1) and
+            // (length of supersequence by excluding current character of str2)
+            else {
+                dp[i][j] = 1 + minOf(dp[i - 1][j], dp[i][j - 1])
+            }
         }
-        return result + str1.substring(i) + str2.substring(j)
     }
 
-private fun longestCommonSubsequence(text1: String, text2: String): String {
-        val m = text1.length
-        val n = text2.length
-        val dp = Array(m + 1) { IntArray(n + 1) }
-
-        for (i in 0..m) {
-            for (j in 0..n) {
-                if (i == 0 || j == 0) {
-                    dp[i][j] = 0
-                } else if (text1[i - 1] == text2[j - 1]) {
-                    dp[i][j] = 1 + dp[i - 1][j - 1]
-                } else {
-                    dp[i][j] = maxOf(dp[i - 1][j], dp[i][j - 1])
-                }
-            }
-        }
-
-        var i = m
-        var j = n
-        val sb = StringBuilder()
-        while (i > 0 && j > 0) {
-            if (text1[i - 1] == text2[j - 1]) {
-                sb.append(text1[i - 1])
-                i--
-                j--
-            } else if (dp[i - 1][j] > dp[i][j - 1]) {
-                sb.append(text1[i - 1])
-                i--
-            } else {
-                sb.append(text2[j - 1])
-                j--
-            }
-        }
-        while (i > 0) {
-            sb.append(text1[i - 1])
+    // Reconstruct the shortest common supersequence
+    var i = m
+    var j = n
+    var supersequence = ""
+    while (i > 0 && j > 0) {
+        // If characters are equal, add one of them to the supersequence
+        if (str1[i - 1] == str2[j - 1]) {
+            supersequence = str1[i - 1] + supersequence
             i--
-        }
-        while (j > 0) {
-            sb.append(text2[j - 1])
             j--
         }
-        return sb.reverse().toString()
+        // If the character from str1 contributes to supersequence, move upwards
+        else if (dp[i - 1][j] < dp[i][j - 1]) {
+            supersequence = str1[i - 1] + supersequence
+            i--
+        }
+        // If the character from str2 contributes to supersequence, move to the left
+        else {
+            supersequence = str2[j - 1] + supersequence
+            j--
+        }
     }
+
+    // Add remaining characters from str1 and str2 to the supersequence
+    while (i > 0) {
+        supersequence = str1[i - 1] + supersequence
+        i--
+    }
+    while (j > 0) {
+        supersequence = str2[j - 1] + supersequence
+        j--
+    }
+
+    return supersequence
+}
 
 fun main() {
     val str1 = "abac"
     val str2 = "cab"
-    println("Shortest Common Supersequence: ${shortestCommonSupersequence(str1, str2)}")
+    println("Shortest common supersequence of $str1 and $str2 is: ${shortestCommonSupersequence(str1, str2)}")
 }
 ```
