@@ -8,33 +8,39 @@
 <img width="1236" alt="5" src="https://github.com/anwarseu/DP-PS/assets/16984558/88e6685c-a075-40cd-992b-4eaa781ed905">
 
 ```kotlin
-class Solution {
-    fun minOperations(nums: IntArray, x: Int): Int {
-        val target = nums.sum() - x
-        val memo = mutableMapOf<Pair<Int, Int>, Int>()
-        val minOps = minOpsToReduce(nums, target, 0, nums.size - 1, memo)
-        return if (minOps == Int.MAX_VALUE) -1 else minOps
-    }
-
-    private fun minOpsToReduce(nums: IntArray, target: Int, left: Int, right: Int, memo: MutableMap<Pair<Int, Int>, Int>): Int {
-        if (target == 0) return 0
-        if (left > right || target < 0) return Int.MAX_VALUE
-        val key = Pair(left, right)
-        if (key in memo) return memo[key]!!
-
-        val leftOps = minOpsToReduce(nums, target - nums[left], left + 1, right, memo)
-        val rightOps = minOpsToReduce(nums, target - nums[right], left, right - 1, memo)
-
-        val minOps = 1 + minOf(leftOps, rightOps)
-        memo[key] = minOps
-        return minOps
-    }
+fun minOperations(nums: IntArray, x: Int): Int {
+    val memo = mutableMapOf<Pair<Int, Int>, Int>()
+    val result = helper(nums, 0, nums.size - 1, x, memo)
+    return if (result == Int.MAX_VALUE) -1 else result
 }
 
+fun helper(nums: IntArray, left: Int, right: Int, target: Int, memo: MutableMap<Pair<Int, Int>, Int>): Int {
+    if (target == 0) return 0
+    if (left > right || target < 0) return Int.MAX_VALUE
+
+    val key = Pair(left, right)
+    if (key in memo) return memo[key]!!
+
+    // Operation 1: Remove left element
+    val op1 = helper(nums, left + 1, right, target - nums[left], memo)
+
+    // Operation 2: Remove right element
+    val op2 = helper(nums, left, right - 1, target - nums[right], memo)
+
+    // Choose the minimum number of operations among the two options
+    val minOps = 1 + minOf(op1, op2)
+
+    // Memoize the result
+    memo[key] = minOps
+
+    return minOps
+}
+
+
+
 fun main() {
-    val solution = Solution()
     val nums = intArrayOf(1, 1, 4, 2, 3)
     val x = 5
-    println("Minimum operations: ${solution.minOperations(nums, x)}")
+    println("Minimum operations: ${minOperations(nums, x)}") // Output: 2
 }
 ```
