@@ -10,28 +10,28 @@
  * 1143. Longest Common Subsequence
  */
 fun longestCommonSubsequence(text1: String, text2: String): Int {
-        val m = text1.length
-        val n = text2.length
-        val dp = Array(m + 1) { IntArray(n + 1) }
+    val n = text1.length
+    val m = text2.length
+    val dp = Array(m + 1) { IntArray(m + 1) }
 
-        for (i in 0..m) {
-            for (j in 0..n) {
-                if (i == 0 || j == 0) {
-                    dp[i][j] = 0
-                } else if (text1[i - 1] == text2[j - 1]) {
-                    dp[i][j] = 1 + dp[i - 1][j - 1]
-                } else {
-                    dp[i][j] = maxOf(dp[i - 1][j], dp[i][j - 1])
-                }
+    for (i in 0..n) {
+        for (j in 0..m) {
+            if (i == 0 || j == 0) {
+                dp[i][j] = 0
+            } else if (text1[i - 1] == text2[j - 1]) {
+                dp[i][j] = 1 + dp[i - 1][j - 1]
+            } else {
+                dp[i][j] = maxOf(dp[i - 1][j], dp[i][j - 1])
             }
         }
-
-        return dp[m][n]
     }
 
+    return dp[n][m]
+}
+
 fun main() {
-    val text1 = "abcde"
-    val text2 = "ace"
-    println("Length of longest common subsequence: ${longestCommonSubsequence(text1, text2)}")
+    val text1 = "ace"
+    val text2 = "abcde"
+    println("Length of longest common subsequence: ${longestCommonSubsequence(text1, text2)}") // Output: 3
 }
 ```
