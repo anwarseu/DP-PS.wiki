@@ -11,7 +11,7 @@
 
 ```kotlin
 /**
- * 169. Majority Element
+ * 1035. Uncrossed Lines
  */
 fun maxUncrossedLines(nums1: IntArray, nums2: IntArray): Int {
     val m = nums1.size
