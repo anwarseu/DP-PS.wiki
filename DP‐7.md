@@ -22,25 +22,37 @@
  * dp[i][j] = maxOf(dp[i - 1][j], dp[i][j - 1])
  *
  */
-fun longestCommonSubsequence(text1: String, text2: String): Int {
-    val n = text1.length
-    val m = text2.length
-    val dp = Array(m + 1) { IntArray(m + 1) }
+ fun longestCommonSubsequence(text1: String, text2: String): Int {
+    val rows = text1.length
+    val cols = text2.length
+    val dp = Array(rows + 1){ IntArray(cols + 1)}
 
-    for (i in 0..n) {
-        for (j in 0..m) {
-            if (i == 0 || j == 0) {
-                dp[i][j] = 0
-            } else if (text1[i - 1] == text2[j - 1]) {
-                dp[i][j] = 1 + dp[i - 1][j - 1]
-            } else {
-                dp[i][j] = maxOf(dp[i - 1][j], dp[i][j - 1])
+    for (row in 0..rows){
+        for (col in 0..cols){
+            if (row == 0 || col == 0) dp[row][col] = 0
+            else if (text1[row - 1] == text2[col - 1]){
+                /**
+                 * dp[row][col] = 1 + dp[row - 1][col - 1]
+                 * এর মানে হচ্ছে এখন যে দুইটা char টার মিললো,
+                 * এই দুইটা বাদে আগে সর্বোচ্চ কত গুলো char টার মিলে ছিলো,
+                 * তার সাথে বর্তমানে যেইটা মিলে আছে তার 1 যোগ করে বর্তমান ঘরে রেখে দিবো।
+                 */
+                dp[row][col] = 1 + dp[row - 1][col - 1]
+            }else{
+                /**
+                 * dp[row - 1][col] এর মানে হচ্ছে s1 এর char টা বাদ দেওয়া।
+                 * dp[row][col - 1] এর মানে হচ্ছে s2 এর char টা বাদ দেওয়া।
+                 * কিন্তু আমরা সেইটা কে রাখবো যেটা আমাদের বড় result দিবে।
+                 * এবং বড় result সেই দিবে যে আগের বার মিলে ছিলো। তাই,
+                 * dp[row][col] = maxOf(dp[row - 1][col], dp[row][col - 1])
+                 */
+                dp[row][col] = maxOf(dp[row - 1][col], dp[row][col - 1])
             }
         }
     }
-
-    return dp[n][m]
+    return dp[rows][cols]
 }
+
 
 fun main() {
     val text1 = "ace"
