@@ -8,6 +8,10 @@
 ```kotlin
 /**
  * 1143. Longest Common Subsequence
+ * dp[i - 1][j] এর মানে হচ্ছে s1 এর char টা বাদ দেওয়া।
+ * dp[i][j - 1] এর মানে হচ্ছে s2 এর char টা বাদ দেওয়া।
+ * কিন্তু আমরা সেইটা কে রাখবো যেটা আমাদের বড় result দিবে। তাই
+ * dp[i][j] = maxOf(dp[i - 1][j], dp[i][j - 1])
  */
 fun longestCommonSubsequence(text1: String, text2: String): Int {
     val n = text1.length
