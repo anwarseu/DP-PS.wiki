@@ -10,34 +10,40 @@
 <img width="1188" alt="8" src="https://github.com/anwarseu/DP-PS/assets/16984558/9c3438aa-1e8b-4076-9f9e-b19295c0d2b4">
 
 ```kotlin
-class Solution {
-    fun isInterleave(s1: String, s2: String, s3: String): Boolean {
-        if (s1.length + s2.length != s3.length) return false
-        val memo = Array(s1.length + 1) { BooleanArray(s2.length + 1) }
-        return isInterleaveHelper(s1, 0, s2, 0, s3, 0, memo)
+fun isInterleave(A: String, B: String, C: String): Boolean {
+    if (A.length + B.length != C.length) return false
+    
+    val dp = Array(A.length + 1) { BooleanArray(B.length + 1) }
+    dp[0][0] = true
+    
+    // Initialize dp for first column
+    for (i in 1..A.length) {
+        dp[i][0] = dp[i-1][0] && A[i-1] == C[i-1]
     }
-
-    private fun isInterleaveHelper(s1: String, i: Int, s2: String, j: Int, s3: String, k: Int, memo: Array<BooleanArray>): Boolean {
-        if (i == s1.length && j == s2.length && k == s3.length) return true
-        if (k == s3.length) return false
-        if (memo[i][j]) return false
-
-        var valid = false
-        if (i < s1.length && s1[i] == s3[k])
-            valid = valid or isInterleaveHelper(s1, i + 1, s2, j, s3, k + 1, memo)
-        if (j < s2.length && s2[j] == s3[k])
-            valid = valid or isInterleaveHelper(s1, i, s2, j + 1, s3, k + 1, memo)
-
-        memo[i][j] = true
-        return valid
+    
+    // Initialize dp for first row
+    for (j in 1..B.length) {
+        dp[0][j] = dp[0][j-1] && B[j-1] == C[j-1]
     }
+    
+    // Fill the dp table
+    for (i in 1..A.length) {
+        for (j in 1..B.length) {
+            dp[i][j] = (dp[i-1][j] && A[i-1] == C[i+j-1]) || (dp[i][j-1] && B[j-1] == C[i+j-1])
+        }
+    }
+    
+    return dp[A.length][B.length]
 }
 
+// Example usage
 fun main() {
-    val solution = Solution()
-    val s1 = "aabcc"
-    val s2 = "dbbca"
-    val s3 = "aadbbcbcac"
-    println("Is interleaving: ${solution.isInterleave(s1, s2, s3)}")
+    val A = "aabcc"
+    val B = "dbbca"
+    val C1 = "aadbbcbcac"
+    val C2 = "aadbbbaccc"
+    
+    println(isInterleave(A, B, C1)) // true
+    println(isInterleave(A, B, C2)) // false
 }
 ```
