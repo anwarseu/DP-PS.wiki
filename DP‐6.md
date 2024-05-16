@@ -10,40 +10,53 @@
 <img width="1188" alt="8" src="https://github.com/anwarseu/DP-PS/assets/16984558/9c3438aa-1e8b-4076-9f9e-b19295c0d2b4">
 
 ```kotlin
-fun isInterleave(A: String, B: String, C: String): Boolean {
-    if (A.length + B.length != C.length) return false
-    
-    val dp = Array(A.length + 1) { BooleanArray(B.length + 1) }
-    dp[0][0] = true
-    
-    // Initialize dp for first column
-    for (i in 1..A.length) {
-        dp[i][0] = dp[i-1][0] && A[i-1] == C[i-1]
+/**
+ * 97. Interleaving String
+ */
+fun isInterleave(s1: String, s2: String, s3: String): Boolean {
+    if (s1.length + s2.length != s3.length) {
+        return false
     }
-    
-    // Initialize dp for first row
-    for (j in 1..B.length) {
-        dp[0][j] = dp[0][j-1] && B[j-1] == C[j-1]
-    }
-    
-    // Fill the dp table
-    for (i in 1..A.length) {
-        for (j in 1..B.length) {
-            dp[i][j] = (dp[i-1][j] && A[i-1] == C[i+j-1]) || (dp[i][j-1] && B[j-1] == C[i+j-1])
+
+    // Memoization map to store the results of subproblems
+    val memo = mutableMapOf<Pair<Int, Int>, Boolean>()
+
+    // Helper function to perform the recursion with memoization
+    fun helper(i: Int, j: Int, k: Int): Boolean {
+        // If the memoization map contains the result, return it
+        val key = Pair(i, j)
+        if (key in memo) return memo[key]!!
+
+        // Base case: if all strings are exhausted
+        if (k == s3.length) {
+            return true
         }
+
+        // Check if the current characters of s1 or s2 match the current character of s3
+        val matchS1 = i < s1.length && s1[i] == s3[k] && helper(i + 1, j, k + 1)
+        val matchS2 = j < s2.length && s2[j] == s3[k] && helper(i, j + 1, k + 1)
+
+        // Store the result in the memoization map
+        val result = matchS1 || matchS2
+        memo[key] = result
+        return result
     }
-    
-    return dp[A.length][B.length]
+
+    // Start the recursion from the beginning of all strings
+    return helper(0, 0, 0)
 }
 
-// Example usage
 fun main() {
-    val A = "aabcc"
-    val B = "dbbca"
-    val C1 = "aadbbcbcac"
-    val C2 = "aadbbbaccc"
-    
-    println(isInterleave(A, B, C1)) // true
-    println(isInterleave(A, B, C2)) // false
+    val s1 = "aabcc"
+    val s2 = "dbbca"
+    val s3 = "aadbbcbcac"
+
+    val result = isInterleave(s1, s2, s3)
+    println("Is \"$s3\" an interleaving of \"$s1\" and \"$s2\"? $result")
+
+    // Additional test cases
+    val s4 = "aadbbbaccc"
+    val result2 = isInterleave(s1, s2, s4)
+    println("Is \"$s4\" an interleaving of \"$s1\" and \"$s2\"? $result2")
 }
 ```
