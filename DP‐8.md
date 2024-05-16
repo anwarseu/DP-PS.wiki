@@ -12,77 +12,70 @@
 /**
  * 1092. Shortest Common Supersequence 
  */
-fun shortestCommonSupersequence(str1: String, str2: String): String {
-    // Lengths of the input strings
-    val m = str1.length
-    val n = str2.length
+fun longestCommonSubsequence(X: String, Y: String): Array<Array<Int>> {
+    val m = X.length
+    val n = Y.length
+    val dp = Array(m + 1) { Array(n + 1) { 0 } }
 
-    // Initialize a 2D array to store the lengths of the common supersequences
-    val dp = Array(m + 1) { IntArray(n + 1) }
-
-    // Fill the dp array using bottom-up dynamic programming approach
-    for (i in 0..m) {
-        for (j in 0..n) {
-            // If one of the strings is empty, the length of common supersequence
-            // is the length of the other string
-            if (i == 0) {
-                dp[i][j] = j
-            } else if (j == 0) {
-                dp[i][j] = i
-            }
-            // If the characters at current positions match,
-            // take one character from both strings and add 1 to the length of common supersequence
-            else if (str1[i - 1] == str2[j - 1]) {
-                dp[i][j] = 1 + dp[i - 1][j - 1]
-            }
-            // If the characters don't match, take the minimum of
-            // (length of supersequence by excluding current character of str1) and
-            // (length of supersequence by excluding current character of str2)
-            else {
-                dp[i][j] = 1 + minOf(dp[i - 1][j], dp[i][j - 1])
+    for (i in 1..m) {
+        for (j in 1..n) {
+            dp[i][j] = if (X[i - 1] == Y[j - 1]) {
+                dp[i - 1][j - 1] + 1
+            } else {
+                maxOf(dp[i - 1][j], dp[i][j - 1])
             }
         }
     }
 
-    // Reconstruct the shortest common supersequence
+    return dp
+}
+
+fun shortestCommonSupersequence(X: String, Y: String): String {
+    val dp = longestCommonSubsequence(X, Y)
+    val m = X.length
+    val n = Y.length
+    val scs = StringBuilder()
     var i = m
     var j = n
-    var supersequence = ""
+
+    // Traverse the dp array to construct the SCS
     while (i > 0 && j > 0) {
-        // If characters are equal, add one of them to the supersequence
-        if (str1[i - 1] == str2[j - 1]) {
-            supersequence = str1[i - 1] + supersequence
-            i--
-            j--
-        }
-        // If the character from str1 contributes to supersequence, move upwards
-        else if (dp[i - 1][j] < dp[i][j - 1]) {
-            supersequence = str1[i - 1] + supersequence
-            i--
-        }
-        // If the character from str2 contributes to supersequence, move to the left
-        else {
-            supersequence = str2[j - 1] + supersequence
-            j--
+        when {
+            X[i - 1] == Y[j - 1] -> {
+                scs.append(X[i - 1])
+                i--
+                j--
+            }
+            dp[i - 1][j] > dp[i][j - 1] -> {
+                scs.append(X[i - 1])
+                i--
+            }
+            else -> {
+                scs.append(Y[j - 1])
+                j--
+            }
         }
     }
 
-    // Add remaining characters from str1 and str2 to the supersequence
+    // Add remaining characters of X
     while (i > 0) {
-        supersequence = str1[i - 1] + supersequence
+        scs.append(X[i - 1])
         i--
     }
+
+    // Add remaining characters of Y
     while (j > 0) {
-        supersequence = str2[j - 1] + supersequence
+        scs.append(Y[j - 1])
         j--
     }
 
-    return supersequence
+    return scs.reverse().toString()
 }
 
+// Example usage
 fun main() {
-    val str1 = "abac"
-    val str2 = "cab"
-    println("Shortest common supersequence of $str1 and $str2 is: ${shortestCommonSupersequence(str1, str2)}")
+    val X = "AGGTAB"
+    val Y = "GXTXAYB"
+    println("Shortest Common Supersequence: ${shortestCommonSupersequence(X, Y)}")
 }
 ```
